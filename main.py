@@ -190,8 +190,10 @@ def generate_test_predictions(engine):
             })
             
     out_df = pd.DataFrame(predictions)
-    out_df.to_csv(PREDICTIONS_OUTPUT, index=False)
-    print(f"✅ Predictions saved to {PREDICTIONS_OUTPUT}")
+    # Strict Format: Query, Assessment_url
+    final_df = out_df[["Query", "URL"]].rename(columns={"URL": "Assessment_url"})
+    final_df.to_csv(PREDICTIONS_OUTPUT, index=False)
+    print(f"✅ Predictions saved to {PREDICTIONS_OUTPUT} (Format: Query, Assessment_url)")
 
 # ==============================================================================
 # ENTRY POINT
